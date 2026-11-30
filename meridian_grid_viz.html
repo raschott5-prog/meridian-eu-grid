@@ -2153,30 +2153,26 @@ async function loadLive(){
         ZONES[c].gen=g;ZONES[c].load=d.zone_input[c].load;
       }
     }
-    if(d.dc_setpoints){
-      LINES.forEach(l=>{if(l[4]!=="DC")return;
-        const k=l[0]+"-"+l[1]+(l[6]?" ["+l[6]+"]":"");
-        if(k in d.dc_setpoints)l[5]=d.dc_setpoints[k];});
-    }
-    if(d.pst_targets){
-      LINES.forEach(l=>{if(!(l[7]>0))return;
-        const k=l[0]+"-"+l[1];
-        if(k in d.pst_targets)l._pst=d.pst_targets[k];});
-    }
-    if(d.suscept_scale){
-      LINES.forEach(l=>{if(l[4]!=="AC")return;
-        const k=l[0]+"-"+l[1];
-        if(k in d.suscept_scale)l[2]=l[2]*d.suscept_scale[k]/(l._sc||1),l._sc=d.suscept_scale[k];});
-    }
-    if(d.zone_injection){
-      for(const c in d.zone_injection){if(ZONES[c])ZONES[c].inj=d.zone_injection[c];}
-    }
-    if(d.ntc_override){
-      LINES.forEach(l=>{
-        const k=l[0]+"-"+l[1]+(l[6]?" ["+l[6]+"]":"");
-        if(k in d.ntc_override){l._ntc0=l._ntc0||l[3];l[3]=d.ntc_override[k];}
-      });
-    }
+    // Every snapshot is applied on top of the model defaults, never on top of
+    // the previous snapshot: entries missing from this snapshot fall back to
+    // the default (otherwise a long-open tab accumulates stale calibration).
+    const dcs=d.dc_setpoints||{}, pst=d.pst_targets||{}, sc=d.suscept_scale||{},
+          inj=d.zone_injection||{}, ntc=d.ntc_override||{};
+    LINES.forEach(l=>{
+      const k=l[0]+"-"+l[1], kc=k+(l[6]?" ["+l[6]+"]":"");
+      if(l[4]==="DC"){
+        if(l._dc0===undefined)l._dc0=l[5];
+        l[5]=(kc in dcs)?dcs[kc]:l._dc0;
+      }
+      if(l[7]>0){ if(k in pst)l._pst=pst[k]; else delete l._pst; }
+      if(l[4]==="AC"){
+        const s=(k in sc)?sc[k]:1;
+        l[2]=l[2]*s/(l._sc||1); l._sc=s;
+      }
+      if(kc in ntc){ if(l._ntc0===undefined)l._ntc0=l[3]; l[3]=ntc[kc]; }
+      else if(l._ntc0!==undefined){ l[3]=l._ntc0; delete l._ntc0; }
+    });
+    for(const c in ZONES)ZONES[c].inj=(c in inj)?inj[c]:0;
     const L=d.live||{};
     LIVE={on:true,meta:L.zones_meta||{},quality:L.quality,
       ext:L.external_balance_mw||0,nLive:L.zones_live||0,
