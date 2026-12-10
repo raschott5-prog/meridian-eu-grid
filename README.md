@@ -109,6 +109,11 @@ Zones not included: UA/MD (data gaps), LU (aggregated into DE-LU), MT/CY
 (island systems), TR (outside EU data space). GB, MK, and AL run on model
 defaults with explicit visual flagging due to systematic reporting gaps.
 
+Intra-zonal HVDC corridors are not modelled, because each bidding zone is one
+node. This applies to Ultranet (Osterath–Philippsburg, 2 GW, first energised
+4 Dec 2026) and later SuedLink/A-Nord. Making them visible would need a DE
+north/south split.
+
 ### DC Load Flow
 
 The solver implements a standard zonal DC load flow:

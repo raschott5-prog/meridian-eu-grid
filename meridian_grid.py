@@ -180,6 +180,10 @@ INTERCONNECTORS: list[Line] = [
     Line("SI", "HR",  5.0, 1650),   # A11-measured max (Oct 2026)
     Line("SI", "IT",  4.0, 1050),   # A11-measured max (Oct 2026)
     Line("ES", "PT",  9.0, 4450),   # new ES-PT line Jul 2026 (+1000 MW); A11-measured max
+    # Intra-zonal HVDC is NOT modelled (DE is one zone): Ultranet Osterath–
+    # Philippsburg (2 GW, first energised 4 Dec 2026, regular operation
+    # pending), later SuedLink/A-Nord (~2027/28). Only a DE north/south
+    # split would make them visible.
     # ALEGrO: DC cable WITHIN the CE area (only DE–BE cable)
     _dc("DE", "BE", 1000, +300, "ALEGrO"),
     # ── CE: South-East (Balkans) ─────────────────────────────────────────────
