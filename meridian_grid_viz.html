@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MERIDIAN Grid — EU Power Grid Simulator</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cstyle%3E.a%7Bfill%3A%231f2a4d%7D%40media%20%28prefers-color-scheme%3Adark%29%7B.a%7Bfill%3A%23f2f4f0%7D%7D%3C/style%3E%3Cpath%20class%3D%22a%22%20d%3D%22M2%2060%20L22%206%20L42%2060%20Z%22/%3E%3Cpath%20fill%3D%22%237cc242%22%20d%3D%22M22%2060%20L42%2010%20L62%2060%20Z%22/%3E%3Cpath%20fill%3D%22%233f9b3a%22%20d%3D%22M22%2060%20L32%2035%20L42%2060%20Z%22/%3E%3C/svg%3E">
 <style>
   :root{
     --bg:#0a0e14; --panel:#0f1620; --panel2:#0c1219;
@@ -20,6 +21,7 @@
   header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;
     border-bottom:1px solid var(--border2);padding-bottom:10px;margin-bottom:12px}
   header h1{font-size:15px;font-weight:600;letter-spacing:2px}
+  header h1 svg.mlogo{width:22px;height:22px;flex:none;vertical-align:-5px;margin-right:8px;display:inline-block;background:none}
   header .tag{font-size:10px;color:var(--dim);letter-spacing:1px}
   header .live{font-size:10px;color:var(--cyan);
     display:flex;align-items:center;gap:6px}
@@ -295,7 +297,7 @@
 <body>
 <div class="wrap">
   <header>
-    <h1>MERIDIAN&nbsp;GRID</h1>
+    <h1><svg class="mlogo" viewBox="0 0 64 64" width="22" height="22" aria-hidden="true"><defs><linearGradient id="mlogo-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b5e061"/><stop offset=".55" stop-color="#6cbf3c"/><stop offset="1" stop-color="#2f8a3a"/></linearGradient></defs><path d="M10 44 C2 34 22 18 46 13 C58 10.5 63 12.5 60 17" fill="none" stroke="#f2f4f0" stroke-opacity=".55" stroke-width="2.2" stroke-linecap="round"/><path fill="url(#mlogo-g)" d="M7 54 L21 13 L31 13 L33.5 33 L46 13 L57 13 L49 54 L39.5 54 L44.5 31 L33 49 L26.5 49 L24.5 30 L16.5 54 Z"/><path d="M4 50 C14 52 30 44 42 32 C49 25 55 19 60 17" fill="none" stroke="#f2f4f0" stroke-width="3" stroke-linecap="round"/></svg>MERIDIAN&nbsp;GRID</h1>
     <span class="tag" id="hdr-tag">EU INTERCONNECTED GRID · 4 SYNC ZONES · DC POWER FLOW</span>
     <div class="header-right">
       <span class="live" id="livebadge">MODEL DEFAULTS</span>
